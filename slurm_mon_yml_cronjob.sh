@@ -25,9 +25,12 @@ TMP="${OUTPUT}.tmp"
 BACKUP="${OUTPUT}.last_good"
 REMOTE="xxx@xx.xx.xx.xx:/xxx/"
 
+EXE="/xxx/slurm_cluster_stats_v11.py"
+#" OLD version slurm_mon_yml.py"
+CONFIG="/xxx/partition_metadata.yml"
+
 # Generate YAML into a temporary file
-if ! /vast/projects/hpc_support/apps/clusters_yaml/slurm_mon_yml.py \
-    -o "$TMP" >/dev/null 2>&1; then
+if !  $EXE --config $CONFIG --output "$TMP" >/dev/null 2>&1; then
 
     echo "ERROR: Failed to generate YAML; keeping last good file." >&2
     rm -f "$TMP"
